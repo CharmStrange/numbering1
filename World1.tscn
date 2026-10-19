@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://6yk67xcb2e5c"]
+
+[ext_resource type="Texture2D" uid="uid://7w83ye1wcifv" path="res://raincloud.svg" id="1_dcwdi"]
+[ext_resource type="Texture2D" uid="uid://cns0iwkh0jy85" path="res://investigate.png" id="2_r16vw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gnxdm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n205p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p31xu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_24fsy"]
+
+[node name="Node2D" type="Node2D" unique_id=1482233606]
+
+[node name="World" type="Node2D" parent="." unique_id=252584125]
+
+[node name="Background" type="Sprite2D" parent="World" unique_id=1345068986]
+
+[node name="Interactables" type="Node2D" parent="World" unique_id=1613297259]
+
+[node name="object1" type="Area2D" parent="World/Interactables" unique_id=2059747324]
+position = Vector2(556, 138)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/object1" unique_id=1550034585]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_dcwdi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/object1" unique_id=546981909]
+shape = SubResource("CircleShape2D_gnxdm")
+
+[node name="object2" type="Area2D" parent="World/Interactables" unique_id=1720361637]
+position = Vector2(236, 344)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/object2" unique_id=1012260129]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_dcwdi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/object2" unique_id=1228716746]
+shape = SubResource("CircleShape2D_n205p")
+
+[node name="object3" type="Area2D" parent="World/Interactables" unique_id=218587402]
+position = Vector2(917, 269)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/object3" unique_id=581657049]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_dcwdi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/object3" unique_id=1234116173]
+shape = SubResource("CircleShape2D_p31xu")
+
+[node name="Cursor" type="Area2D" parent="World" unique_id=835575559]
+position = Vector2(640, 360)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Cursor" unique_id=1602717058]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_r16vw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cursor" unique_id=791440305]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_24fsy")

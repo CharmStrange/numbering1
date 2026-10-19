@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://b247k1lu147il"]
+
+[ext_resource type="Script" uid="uid://dv5wo8upuc1kv" path="res://scripts/setting.gd" id="1_sjyvh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2f3vj"]
+font_size = 36
+
+[node name="Control" type="Control" unique_id=315538274]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sjyvh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1713294861]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 0
+offset_right = 1308.0
+offset_bottom = 720.0
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1818645600]
+custom_minimum_size = Vector2(700, 500)
+custom_maximum_size = Vector2(700, 500)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="BackButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1519260075]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Back"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1265822713]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=228825992]
+custom_minimum_size = Vector2(300, 50)
+custom_maximum_size = Vector2(300, 50)
+layout_mode = 2
+text = "SETTING MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button1" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1131101752]
+custom_minimum_size = Vector2(300, 50)
+custom_maximum_size = Vector2(300, 50)
+layout_mode = 2
+text = "SETTING 1"
+
+[node name="Button2" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=638899343]
+custom_minimum_size = Vector2(300, 50)
+custom_maximum_size = Vector2(300, 50)
+layout_mode = 2
+text = "SETTING 2"
+
+[node name="Button3" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=861068767]
+custom_minimum_size = Vector2(300, 50)
+custom_maximum_size = Vector2(300, 50)
+layout_mode = 2
+text = "SETTING 3"
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=52173110]
+custom_minimum_size = Vector2(700, 100)
+custom_maximum_size = Vector2(700, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "SETTING"
+label_settings = SubResource("LabelSettings_2f3vj")
+horizontal_alignment = 1
+vertical_alignment = 1
