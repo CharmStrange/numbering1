@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://yx5hfiwjhc8f"]
+
+[ext_resource type="Script" uid="uid://b473mx1x4hxti" path="res://scripts/main.gd" id="1_o5qli"]
+
+[node name="Main" type="Node" unique_id=1204995336]
+script = ExtResource("1_o5qli")
+
+[node name="ScreenLayer" type="Node" parent="." unique_id=985669432]
+
+[node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=827727123]
+process_mode = 3
+layer = 10
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=437485868]
+process_mode = 3
+layer = 100
+
+[node name="Fade" type="ColorRect" parent="TransitionLayer" unique_id=695541237]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
