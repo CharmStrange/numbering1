@@ -1,0 +1,11 @@
+[
+	{"speaker": "", "text": "현관 우편함 앞에서 사토 씨가 봉투를 정리하고 있었다. 맨 위 봉투에는 '2호실 하루카 님'이라고 적혀 있었다.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "", "text": "현관 우편함 앞에서 관리인이 봉투를 정리하고 있었다. 맨 위 봉투에는 '2호실 하루카 님'이라고 적혀 있었다.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": "사토 씨", "text": "아, 신경 쓰지 말아요. 전에 살던 사람 앞으로 오는 우편물이에요.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "관리인", "text": "아, 신경 쓰지 말아요. 전에 살던 사람 앞으로 오는 우편물이에요.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": 0, "text": "이사 간 지 오래됐나요?"},
+	{"speaker": "사토 씨", "text": "...그렇게 오래는 아니에요.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "관리인", "text": "...그렇게 오래는 아니에요.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": "", "text": "사토 씨는 말끝을 흐렸다.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "", "text": "관리인은 말끝을 흐렸다.", "if": [{"type": "flag", "key": "met_sato", "value": false}]}
+]

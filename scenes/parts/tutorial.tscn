@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bx3g13sb3bsm7"]
+
+[ext_resource type="Script" uid="uid://qjn5arukx6wo" path="res://scripts/ui/tutorial.gd" id="1_tut"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.85, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Tutorial" type="Control" unique_id=1996308285]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_tut")
+
+[node name="DimTop" type="ColorRect" parent="." unique_id=1607435179]
+layout_mode = 0
+color = Color(0, 0, 0, 0.6)
+
+[node name="DimBottom" type="ColorRect" parent="." unique_id=960467350]
+layout_mode = 0
+color = Color(0, 0, 0, 0.6)
+
+[node name="DimLeft" type="ColorRect" parent="." unique_id=1593271074]
+layout_mode = 0
+color = Color(0, 0, 0, 0.6)
+
+[node name="DimRight" type="ColorRect" parent="." unique_id=1109528041]
+layout_mode = 0
+color = Color(0, 0, 0, 0.6)
+
+[node name="HoleBlocker" type="Control" parent="." unique_id=280769546]
+anchors_preset = 0
+
+[node name="Frame" type="Panel" parent="." unique_id=209686999]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Box" type="PanelContainer" parent="." unique_id=1298080758]
+custom_minimum_size = Vector2(540, 150)
+layout_mode = 0
+offset_right = 540.0
+offset_bottom = 150.0
+
+[node name="Margin" type="MarginContainer" parent="Box" unique_id=729789897]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="Rows" type="VBoxContainer" parent="Box/Margin" unique_id=1915820406]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TextLabel" type="Label" parent="Box/Margin/Rows" unique_id=806280976]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "설명"
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="Box/Margin/Rows" unique_id=1145332537]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "다음"

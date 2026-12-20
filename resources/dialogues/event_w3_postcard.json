@@ -1,0 +1,9 @@
+[
+	{"speaker": "", "text": "한 주를 마무리하던 저녁, 우편함에 엽서 한 장이 꽂혀 있었다."},
+	{"speaker": "", "text": "그림엽서였다. 하루카 앞이 아니라 '미즈키 하우스 여러분께'라고 적혀 있었다."},
+	{"speaker": "", "text": "'12월 중순에 인사하러 갈게요. 모두 건강하세요. 하루카'"},
+	{"speaker": "사토 씨", "text": "...그래요, 오긴 오는군요.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "관리인", "text": "...그래요, 오긴 오는군요.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": "", "text": "사토 씨는 엽서를 오래 들여다보다 관리인실 벽에 조심스럽게 붙였다.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "", "text": "관리인은 엽서를 오래 들여다보다 관리인실 벽에 조심스럽게 붙였다.", "if": [{"type": "flag", "key": "met_sato", "value": false}]}
+]

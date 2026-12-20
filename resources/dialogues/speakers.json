@@ -1,0 +1,7 @@
+[
+	{"id": 0, "name": "나", "color": "blue", "portrait": "res://assets/icon.svg"},
+	{"id": 1, "name": "힘 없는 노인", "color": "", "portrait": "res://assets/icon.svg"},
+	{"id": 2, "name": "쉐어 하우스 관리인", "color": "", "portrait": "res://assets/icon.svg"},
+	{"id": 3, "name": "약국 직원", "color": "", "portrait": "res://assets/icon.svg"},
+	{"id": 4, "name": "과일 가게 주인", "color": "", "portrait": "res://assets/icon.svg"}
+]

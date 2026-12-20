@@ -1,0 +1,7 @@
+[
+	{"speaker": "사토 씨", "text": "이번 달 월세와 관리비, 잊지 말아요. 합쳐서 6만 5천 엔이에요.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "관리인", "text": "이번 달 월세와 관리비, 잊지 말아요. 합쳐서 6만 5천 엔이에요.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": 0, "text": "마지막 날 밤에 한꺼번에 내는 거죠?"},
+	{"speaker": "사토 씨", "text": "그래요. 모자라면 말해요. 그래도 끼니는 거르지 말고.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "관리인", "text": "그래요. 모자라면 말해요. 그래도 끼니는 거르지 말고.", "if": [{"type": "flag", "key": "met_sato", "value": false}]}
+]

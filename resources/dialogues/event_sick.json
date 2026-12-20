@@ -1,0 +1,8 @@
+[
+	{"speaker": "", "text": "몸이 무거워 일어나기도 힘들었다."},
+	{"speaker": "켄", "text": "...열 있어 보여. 이거 먹어."},
+	{"speaker": "", "text": "켄이 따뜻한 죽과 감기약을 내밀었다."},
+	{"speaker": "켄", "text": "미오가 두고 간 거야. 자기도 안 쓴다고.", "if": [{"type": "flag", "key": "met_mio", "value": true}]},
+	{"speaker": "켄", "text": "같은 집 사람이 두고 간 거야. 자기도 안 쓴다고.", "if": [{"type": "flag", "key": "met_mio", "value": false}]},
+	{"speaker": "", "text": "한결 몸이 나아졌다."}
+]

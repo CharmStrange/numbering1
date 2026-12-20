@@ -1,0 +1,1241 @@
+{
+	"temple_jizo": {
+		"scenes": [
+			{
+				"id": "temple_jizo",
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 2
+					}
+				]
+			},
+			{
+				"id": "temple_jizo_again",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			}
+		]
+	},
+	"temple_ema": {
+		"scenes": [
+			{
+				"id": "temple_ema_again",
+				"if": [
+					{
+						"type": "clue",
+						"id": "haruka_ema"
+					}
+				],
+				"random": true
+			},
+			{
+				"id": "temple_ema_found",
+				"if": [
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					},
+					{
+						"type": "stat_min",
+						"name": "observation",
+						"value": 2
+					},
+					{
+						"type": "clue",
+						"id": "haruka_notebook"
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_ema"
+					}
+				]
+			},
+			{
+				"id": "temple_ema_found_plain",
+				"if": [
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					},
+					{
+						"type": "stat_min",
+						"name": "observation",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_ema"
+					}
+				]
+			},
+			{
+				"id": "temple_ema_read_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "temple_ema_read_b",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			}
+		]
+	},
+	"temple_monk": {
+		"scenes": [
+			{
+				"id": "temple_monk",
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "temple_monk_chat_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "temple_monk_chat_b",
+				"random": true,
+				"if": [
+					{
+						"type": "climate",
+						"value": "cold"
+					}
+				],
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "temple_monk_chat_c",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			}
+		]
+	},
+	"river_bench": {
+		"scenes": [
+			{
+				"id": "river_bench_again",
+				"if": [
+					{
+						"type": "clue",
+						"id": "haruka_bench"
+					}
+				],
+				"random": true
+			},
+			{
+				"id": "river_bench_found",
+				"if": [
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					},
+					{
+						"type": "stat_min",
+						"name": "observation",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_bench"
+					}
+				]
+			},
+			{
+				"id": "river_bench_sit_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "river_bench_sit_b",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "river_bench_sit_c",
+				"random": true,
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					}
+				],
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "river_bench_sit_d",
+				"random": true,
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					}
+				],
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			}
+		]
+	},
+	"river_vending": {
+		"scenes": [
+			{
+				"id": "river_vending",
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "money",
+						"delta": -150
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "river_vending_again",
+				"random": true,
+				"if": [
+					{
+						"type": "resource_min",
+						"name": "money",
+						"value": 150
+					}
+				],
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "money",
+						"delta": -150
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			}
+		]
+	},
+	"river_fisher": {
+		"scenes": [
+			{
+				"id": "river_fisher_clock",
+				"if": [
+					{
+						"type": "flag",
+						"key": "seen_scene_river_fisher",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "oldman_seen",
+						"value": true
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "river_fisher",
+				"once": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "river_fisher_chat_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "river_fisher_chat_b",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "river_fisher_chat_c",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			}
+		]
+	},
+	"street_intro": {
+		"scenes": [
+			{
+				"id": "street_arrive_map",
+				"if": [
+					{
+						"type": "flag",
+						"key": "know_street",
+						"value": true
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_arrive_plain",
+				"if": [
+					{
+						"type": "flag",
+						"key": "know_street",
+						"value": false
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_arrive_evening",
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					}
+				],
+				"random": true
+			},
+			{
+				"id": "street_arrive_weekend",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "day_type",
+						"value": "day_off"
+					}
+				],
+				"random": true
+			},
+			{
+				"id": "street_arrive_day",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					}
+				],
+				"random": true
+			}
+		]
+	},
+	"investigation_object1": {
+		"scenes": [
+			{
+				"id": "street_veg_1",
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_veg_gift",
+				"if": [
+					{
+						"type": "flag",
+						"key": "groceries_done",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "food",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_veg_oldman",
+				"if": [
+					{
+						"type": "flag",
+						"key": "oldman_seen",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "oldman_talked",
+						"value": false
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_veg_after",
+				"if": [
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": true
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_veg_chat_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_veg_chat_b",
+				"random": true,
+				"if": [
+					{
+						"type": "climate",
+						"value": "cold"
+					}
+				],
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_veg_chat_c",
+				"random": true,
+				"if": [
+					{
+						"type": "climate",
+						"value": "cold"
+					}
+				],
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_veg_chat_d",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_veg_chat_e",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			}
+		]
+	},
+	"investigation_object2": {
+		"scenes": [
+			{
+				"id": "street_old_after",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "haruka_truth",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "oldman_ask",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": true
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_3",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_talked",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "oldman_tag",
+						"value": true
+					},
+					{
+						"type": "count_min",
+						"key": "go_out",
+						"scope": "total",
+						"value": 3
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "oldman_ask",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "street_old_2",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_seen",
+						"value": true
+					},
+					{
+						"type": "inspected",
+						"id": "investigation_object4"
+					},
+					{
+						"type": "count_min",
+						"key": "go_out",
+						"scope": "total",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "oldman_talked",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "street_old_1",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "oldman_seen",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "street_old_evening_a",
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					},
+					{
+						"type": "climate",
+						"value": "cold"
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_evening_b",
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_chat_a",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_talked",
+						"value": false
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_chat_b",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_talked",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": false
+					},
+					{
+						"type": "season",
+						"values": [
+							"autumn",
+							"winter"
+						]
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_chat_c",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_talked",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": false
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_chat_d",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_talked",
+						"value": false
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_chat_e",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": true
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_chat_f",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": true
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_old_evening_c",
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					},
+					{
+						"type": "climate",
+						"value": "cold",
+						"not": true
+					}
+				],
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			}
+		]
+	},
+	"investigation_object3": {
+		"scenes": [
+			{
+				"id": "street_exit_hook",
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": true
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_exit_evening",
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					}
+				]
+			}
+		]
+	},
+	"investigation_object4": {
+		"scenes": [
+			{
+				"id": "street_clock_1",
+				"once": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_clock_tag",
+				"if": [
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					},
+					{
+						"type": "stat_min",
+						"name": "observation",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "oldman_tag",
+						"value": true
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_clock_light",
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					},
+					{
+						"type": "flag",
+						"key": "oldman_seen",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "oldman_light",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "street_clock_after",
+				"if": [
+					{
+						"type": "flag",
+						"key": "oldman_hook",
+						"value": true
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_clock_chat_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_clock_chat_b",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			}
+		]
+	},
+	"investigation_object5": {
+		"scenes": [
+			{
+				"id": "street_butcher_deal",
+				"if": [
+					{
+						"type": "flag",
+						"key": "met_sato",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "money",
+						"delta": -300
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					},
+					{
+						"type": "resource",
+						"name": "food",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "street_butcher_plain",
+				"if": [
+					{
+						"type": "flag",
+						"key": "met_sato",
+						"value": false
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_butcher_oldman",
+				"if": [
+					{
+						"type": "flag",
+						"key": "oldman_seen",
+						"value": true
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "street_butcher_chat_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_butcher_chat_b",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			}
+		]
+	},
+	"investigation_object6": {
+		"scenes": [
+			{
+				"id": "street_board_1",
+				"once": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_board_poster",
+				"if": [
+					{
+						"type": "count_min",
+						"key": "go_out",
+						"scope": "total",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_board_festival",
+				"if": [
+					{
+						"type": "day_range",
+						"from": 5,
+						"to": 8
+					}
+				]
+			},
+			{
+				"id": "street_board_yearend",
+				"if": [
+					{
+						"type": "day_range",
+						"from": 22,
+						"to": 28
+					}
+				]
+			},
+			{
+				"id": "street_board_chat_a",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "street_board_chat_b",
+				"random": true,
+				"cooldown_days": 1,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			}
+		]
+	}
+}

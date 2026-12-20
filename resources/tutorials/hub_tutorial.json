@@ -1,0 +1,13 @@
+[
+	{"text": "위쪽 줄에서 오늘 날짜와 내 상태를 볼 수 있어.\n주황색 날짜는 주말이나 공휴일이야.", "target": "status_bar", "advance": "next"},
+	{"text": "'시간'은 오늘 쓸 수 있는 칸이야.\n하루는 낮과 저녁, 행동 하나에 한 칸씩 써.", "target": "slots", "advance": "next"},
+	{"text": "왼쪽 목록은 입주 후 해야 할 일이야.\n기한이 있는 일은 날짜가 적혀 있고, 끝내면 체크 표시가 생겨.", "target": "checklist", "advance": "next"},
+	{"text": "구청이나 우체국 일은 평일 낮에만 할 수 있어.\n지금 못 하는 행동에는 이유가 적혀 있어.", "target": "action_menu", "advance": "next"},
+	{"text": "메뉴 위쪽 탭으로 행동 종류를 바꿔. 생활, 일, 사람, 외출.\n탭 옆 숫자는 지금 할 수 있는 행동의 수야.", "target": "action_menu", "advance": "next"},
+	{"text": "오른쪽 메뉴에서 '일본어 공부'를 눌러 봐.", "target": "action_menu", "advance": "action:study"},
+	{"text": "시간이 한 칸 줄고 체력과 마음이 조금 줄었어.\n'쉬기'로 회복할 수 있어. 몸 상태는 '컨디션'에 나타나.", "target": "status_bar", "advance": "next"},
+	{"text": "침대는 저녁에 눌러서 남은 시간을 쉬고 일찍 잘 수 있어. 일찍 잘수록 체력이 더 돌아와.\n두 칸을 다 쓰면 자동으로 하루가 지나가.", "target": "bed", "advance": "next"},
+	{"text": "잠을 자면 체력이 회복돼. 칸이 남은 채 일찍 잘수록 더 회복해.\n하루가 끝날 때 식량이 한 끼씩 줄어. 없으면 도시락값 1,000엔이 나가.", "target": "status_bar", "advance": "next"},
+	{"text": "월세와 관리비 65,000엔은 마지막 날 밤에 한꺼번에 나가.\n날짜 아래에 남은 날과 청구액이 표시되니 돈을 모아 둬.", "target": "status_bar", "advance": "next"},
+	{"text": "Esc를 누르면 일시정지 메뉴가 열려.\n이제 직접 하루하루를 보내 봐.", "target": "", "advance": "next"}
+]

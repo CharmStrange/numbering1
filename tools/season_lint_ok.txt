@@ -1,0 +1,2 @@
+event_sick[2]
+street_board_poster[2]

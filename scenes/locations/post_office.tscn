@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://10lmneusguwq"]
+
+[ext_resource type="Texture2D" uid="uid://7w83ye1wcifv" path="res://assets/raincloud.svg" id="1_obj"]
+[ext_resource type="Script" uid="uid://obicaysnrtxn" path="res://scripts/locations/interactables.gd" id="2_int"]
+[ext_resource type="Script" uid="uid://ch0i6ktk3lii" path="res://scripts/locations/location_scene.gd" id="3_loc"]
+[ext_resource type="Texture2D" uid="uid://cns0iwkh0jy85" path="res://assets/investigate.png" id="4_cur"]
+[ext_resource type="Script" uid="uid://coayoby8gpnkb" path="res://scripts/locations/cursor.gd" id="5_cur"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_obj"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cur"]
+radius = 13.0
+
+[node name="Node2D" type="Node2D" unique_id=387317286]
+
+[node name="World" type="Node2D" parent="." unique_id=1789173090]
+script = ExtResource("3_loc")
+exit_id = &"action_account"
+next_screen = &"hub"
+
+[node name="Background" type="ColorRect" parent="World" unique_id=1366219716]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.28, 0.19, 0.18, 1)
+
+[node name="Interactables" type="Node2D" parent="World" unique_id=528951518]
+
+[node name="Atm" type="Area2D" parent="World/Interactables" unique_id=1233325221]
+position = Vector2(360, 420)
+script = ExtResource("2_int")
+display_name = "ATM"
+interaction_id = &"account_atm"
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/Atm" unique_id=1429841759]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_obj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/Atm" unique_id=45160413]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="Label" type="Label" parent="World/Interactables/Atm" unique_id=1841210246]
+offset_left = -100.0
+offset_top = 28.0
+offset_right = 100.0
+offset_bottom = 54.0
+text = "ATM"
+horizontal_alignment = 1
+
+[node name="Counter" type="Area2D" parent="World/Interactables" unique_id=1958628868]
+position = Vector2(900, 340)
+script = ExtResource("2_int")
+display_name = "저금 창구"
+interaction_id = &"action_account"
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/Counter" unique_id=1180114364]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_obj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/Counter" unique_id=1242344780]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="Label" type="Label" parent="World/Interactables/Counter" unique_id=1456656499]
+offset_left = -100.0
+offset_top = 28.0
+offset_right = 100.0
+offset_bottom = 54.0
+text = "저금 창구"
+horizontal_alignment = 1
+
+[node name="Cursor" type="Area2D" parent="World" unique_id=1601147442]
+position = Vector2(640, 360)
+script = ExtResource("5_cur")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Cursor" unique_id=21511323]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_cur")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cursor" unique_id=1988639989]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_cur")

@@ -1,0 +1,8 @@
+[
+	{"speaker": "", "text": "쇼윈도 구석, 먼지 낀 유리 안쪽에 작은 꼬리표가 달린 손목시계가 놓여 있었다."},
+	{"speaker": "", "text": "'수리 완료 — 2호실 하루카'. 또박또박한 글씨였다."},
+	{"speaker": "", "text": "하루카 씨의 메모에서 본 것과 같은 필체였다.", "if": [{"type": "clue", "id": "haruka_memo"}]},
+	{"speaker": "", "text": "하루카 씨가 여기에 시계를 맡겼구나.", "if": [{"type": "flag", "key": "sato_told_clock", "value": false}]},
+	{"speaker": "", "text": "사토 씨가 한 말이 이거였구나. 하루카 씨의 시계다.", "if": [{"type": "flag", "key": "sato_told_clock", "value": true}]},
+	{"speaker": "", "text": "셔터가 내려진 가게 안에서, 수리가 끝난 시계가 주인을 기다리고 있었다."}
+]

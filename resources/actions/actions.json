@@ -1,0 +1,2061 @@
+[
+	{
+		"id": "rest",
+		"name": "쉬기",
+		"slot_cost": 1,
+		"group": "life",
+		"tags": [
+			"rest"
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": 3
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 2
+			}
+		],
+		"flavor": [
+			{
+				"id": "flavor_rest_a",
+				"random": true
+			},
+			{
+				"id": "flavor_rest_b",
+				"random": true
+			},
+			{
+				"id": "flavor_rest_c",
+				"random": true,
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					},
+					{
+						"type": "climate",
+						"value": "cold"
+					}
+				]
+			},
+			{
+				"id": "flavor_rest_d",
+				"random": true,
+				"if": [
+					{
+						"type": "day_type",
+						"value": "day_off"
+					}
+				]
+			},
+			{
+				"id": "flavor_rest_e",
+				"random": true,
+				"if": [
+					{
+						"type": "time",
+						"value": "day"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "study",
+		"name": "일본어 공부",
+		"slot_cost": 1,
+		"group": "life",
+		"tags": [
+			"study"
+		],
+		"modifiers": [
+			{
+				"if": [
+					{
+						"type": "day_type",
+						"value": "day_off"
+					}
+				],
+				"xp_mult": 1.15,
+				"note": "여유로운 휴일: 집중이 잘 된다"
+			}
+		],
+		"effects": [
+			{
+				"type": "train",
+				"name": "japanese",
+				"xp": 2
+			},
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -1
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			}
+		],
+		"flavor": [
+			{
+				"id": "flavor_study_a",
+				"random": true
+			},
+			{
+				"id": "flavor_study_b",
+				"random": true
+			},
+			{
+				"id": "flavor_study_c",
+				"random": true,
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					}
+				]
+			},
+			{
+				"id": "flavor_study_d",
+				"random": true,
+				"if": [
+					{
+						"type": "day_type",
+						"value": "day_off"
+					}
+				]
+			},
+			{
+				"id": "flavor_study_e",
+				"random": true
+			}
+		]
+	},
+	{
+		"id": "study_wei",
+		"name": "웨이와 함께 공부",
+		"slot_cost": 1,
+		"group": "life",
+		"tags": [
+			"study",
+			"social"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "wei_study",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "weekday",
+				"values": [
+					2,
+					4,
+					6
+				]
+			},
+			{
+				"type": "count_max",
+				"key": "study_wei",
+				"scope": "day",
+				"value": 0
+			}
+		],
+		"effects": [
+			{
+				"type": "train",
+				"name": "japanese",
+				"xp": 3
+			},
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -1
+			},
+			{
+				"type": "affinity",
+				"id": "wei",
+				"delta": 1
+			}
+		],
+		"flavor": [
+			{
+				"id": "flavor_study_wei_a",
+				"random": true
+			},
+			{
+				"id": "flavor_study_wei_b",
+				"random": true
+			},
+			{
+				"id": "flavor_study_wei_c",
+				"random": true
+			}
+		]
+	},
+	{
+		"id": "buy_groceries",
+		"name": "식료품 장 보기",
+		"slot_cost": 1,
+		"group": "life",
+		"tags": [
+			"shop"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "groceries_done",
+				"value": true
+			},
+			{
+				"type": "resource_max",
+				"name": "food",
+				"value": 4
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "money",
+				"delta": -5000
+			},
+			{
+				"type": "resource",
+				"name": "food",
+				"delta": 7
+			},
+			{
+				"type": "train",
+				"name": "observation",
+				"xp": 1
+			}
+		],
+		"flavor": [
+			{
+				"id": "flavor_buy_groceries_a",
+				"random": true
+			},
+			{
+				"id": "flavor_buy_groceries_b",
+				"random": true
+			},
+			{
+				"id": "flavor_buy_groceries_c",
+				"random": true,
+				"if": [
+					{
+						"type": "time",
+						"value": "evening"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "work",
+		"name": "편의점에서 일하기",
+		"slot_cost": 1,
+		"group": "work",
+		"tags": [
+			"work"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "job_hired",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "job_ramen",
+				"value": false
+			},
+			{
+				"type": "flag",
+				"key": "job_bookstore",
+				"value": false
+			}
+		],
+		"random_chance": 0.4,
+		"modifiers": [
+			{
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work",
+						"scope": "total",
+						"value": 5
+					}
+				],
+				"pay_mult": 1.1,
+				"note": "근속 5회: 시급 상승"
+			},
+			{
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work",
+						"scope": "total",
+						"value": 10
+					}
+				],
+				"pay_mult": 1.1,
+				"note": "근속 10회: 시급 추가 상승"
+			},
+			{
+				"if": [
+					{
+						"type": "day_type",
+						"value": "day_off"
+					}
+				],
+				"pay_mult": 1.2,
+				"note": "휴일 수당 x1.2"
+			}
+		],
+		"dialogues": [
+			{
+				"id": "work_conv_3",
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work",
+						"scope": "total",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "affinity",
+						"id": "manager_store",
+						"delta": 2
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_conv_5",
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work",
+						"scope": "total",
+						"value": 4
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "affinity",
+						"id": "manager_store",
+						"delta": 2
+					},
+					{
+						"type": "resource",
+						"name": "money",
+						"delta": 3000
+					}
+				]
+			},
+			{
+				"id": "work_conv_a",
+				"if": [
+					{
+						"type": "stat_min",
+						"name": "composure",
+						"value": 3
+					}
+				],
+				"random": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "composure",
+						"xp": 1
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "work_conv_a_bad",
+				"if": [
+					{
+						"type": "stat_max",
+						"name": "composure",
+						"value": 2
+					}
+				],
+				"random": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": -1
+					},
+					{
+						"type": "train",
+						"name": "composure",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_conv_b",
+				"random": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "food",
+						"delta": 1
+					}
+				]
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "money",
+				"delta": 30000
+			},
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -2
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "train",
+				"name": "composure",
+				"xp": 1
+			}
+		],
+		"flavor": [
+			{
+				"id": "flavor_work_a",
+				"random": true
+			},
+			{
+				"id": "flavor_work_b",
+				"random": true
+			}
+		]
+	},
+	{
+		"id": "work_ramen",
+		"name": "라멘집에서 일하기",
+		"slot_cost": 1,
+		"group": "work",
+		"tags": [
+			"work"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "job_ramen",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "time",
+				"value": "evening"
+			}
+		],
+		"random_chance": 0.4,
+		"modifiers": [
+			{
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_ramen",
+						"scope": "total",
+						"value": 5
+					}
+				],
+				"pay_mult": 1.1,
+				"note": "근속 5회: 시급 상승"
+			},
+			{
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_ramen",
+						"scope": "total",
+						"value": 10
+					}
+				],
+				"pay_mult": 1.1,
+				"note": "근속 10회: 시급 추가 상승"
+			},
+			{
+				"if": [
+					{
+						"type": "day_type",
+						"value": "day_off"
+					}
+				],
+				"pay_mult": 1.15,
+				"note": "휴일 수당 x1.15"
+			}
+		],
+		"dialogues": [
+			{
+				"id": "work_ramen_3",
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_ramen",
+						"scope": "total",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "affinity",
+						"id": "master_ramen",
+						"delta": 2
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_ramen_5",
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_ramen",
+						"scope": "total",
+						"value": 4
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "affinity",
+						"id": "master_ramen",
+						"delta": 2
+					},
+					{
+						"type": "resource",
+						"name": "money",
+						"delta": 4000
+					},
+					{
+						"type": "train",
+						"name": "composure",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_ramen_a",
+				"random": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "composure",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_ramen_b",
+				"random": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "food",
+						"delta": 1
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "money",
+				"delta": 38000
+			},
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -3
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "train",
+				"name": "composure",
+				"xp": 2
+			}
+		],
+		"flavor": [
+			{
+				"id": "flavor_work_ramen_a",
+				"random": true
+			},
+			{
+				"id": "flavor_work_ramen_b",
+				"random": true
+			}
+		]
+	},
+	{
+		"id": "work_bookstore",
+		"name": "중고서점에서 일하기",
+		"slot_cost": 1,
+		"group": "work",
+		"tags": [
+			"work"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "job_bookstore",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "time",
+				"value": "day"
+			}
+		],
+		"random_chance": 0.4,
+		"modifiers": [
+			{
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_bookstore",
+						"scope": "total",
+						"value": 5
+					}
+				],
+				"pay_mult": 1.1,
+				"note": "근속 5회: 시급 상승"
+			},
+			{
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_bookstore",
+						"scope": "total",
+						"value": 10
+					}
+				],
+				"pay_mult": 1.1,
+				"note": "근속 10회: 시급 추가 상승"
+			}
+		],
+		"dialogues": [
+			{
+				"id": "work_book_3",
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_bookstore",
+						"scope": "total",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "affinity",
+						"id": "owner_book",
+						"delta": 2
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_book_5",
+				"if": [
+					{
+						"type": "count_min",
+						"key": "work_bookstore",
+						"scope": "total",
+						"value": 4
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "affinity",
+						"id": "owner_book",
+						"delta": 2
+					},
+					{
+						"type": "resource",
+						"name": "money",
+						"delta": 3000
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_book_a",
+				"random": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "work_book_b",
+				"random": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "money",
+				"delta": 22000
+			},
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -1
+			},
+			{
+				"type": "train",
+				"name": "japanese",
+				"xp": 1
+			}
+		],
+		"flavor": [
+			{
+				"id": "flavor_work_bookstore_a",
+				"random": true
+			},
+			{
+				"id": "flavor_work_bookstore_b",
+				"random": true
+			}
+		]
+	},
+	{
+		"id": "apply_job",
+		"name": "편의점 아르바이트 지원",
+		"slot_cost": 1,
+		"group": "work",
+		"tags": [
+			"errand"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "bank_account",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "job_hired",
+				"value": false
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "flag",
+				"key": "job_hired",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "rapport",
+				"xp": 3
+			}
+		],
+		"go_to": "convenience_store"
+	},
+	{
+		"id": "apply_job_ramen",
+		"name": "라멘집 아르바이트 지원",
+		"slot_cost": 1,
+		"group": "work",
+		"tags": [
+			"errand"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "bank_account",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "job_hired",
+				"value": false
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "flag",
+				"key": "job_hired",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "job_ramen",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "composure",
+				"xp": 3
+			}
+		],
+		"go_to": "ramen_shop"
+	},
+	{
+		"id": "apply_job_bookstore",
+		"name": "중고서점 아르바이트 지원",
+		"slot_cost": 1,
+		"group": "work",
+		"tags": [
+			"errand"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "bank_account",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "job_hired",
+				"value": false
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "flag",
+				"key": "job_hired",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "job_bookstore",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "japanese",
+				"xp": 3
+			}
+		],
+		"go_to": "used_bookstore"
+	},
+	{
+		"id": "greet_residents",
+		"name": "입주민에게 인사하기",
+		"slot_cost": 1,
+		"group": "people",
+		"tags": [
+			"social",
+			"talk"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "greeted_residents",
+				"value": false
+			}
+		],
+		"conditions": [
+			{
+				"type": "time",
+				"value": "evening"
+			}
+		],
+		"dialogue": "action_greet_residents",
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 2
+			},
+			{
+				"type": "flag",
+				"key": "greeted_residents",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "rapport",
+				"xp": 3
+			}
+		]
+	},
+	{
+		"id": "talk_mio",
+		"name": "미오와 이야기하기",
+		"slot_cost": 1,
+		"group": "people",
+		"tags": [
+			"talk",
+			"social"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "greeted_residents",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "time",
+				"value": "evening"
+			},
+			{
+				"type": "weekday",
+				"values": [
+					0,
+					1,
+					3,
+					4,
+					6
+				]
+			},
+			{
+				"type": "count_max",
+				"key": "talk_mio",
+				"scope": "day",
+				"value": 0
+			}
+		],
+		"dialogues": [
+			{
+				"id": "talk_mio_1",
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "met_mio",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_mio_2",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "mio",
+						"value": 2
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": false
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 2
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_mio_2_heard",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "mio",
+						"value": 2
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 2
+					}
+				]
+			},
+			{
+				"id": "talk_mio_3",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "mio",
+						"value": 4
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_memo"
+					}
+				]
+			},
+			{
+				"id": "talk_mio_4",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "mio",
+						"value": 6
+					},
+					{
+						"type": "clue",
+						"id": "haruka_memo"
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "stamina",
+						"delta": 2
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 2
+					}
+				]
+			},
+			{
+				"id": "talk_mio_chat_a",
+				"random": true
+			},
+			{
+				"id": "talk_mio_chat_b",
+				"random": true
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 1
+			},
+			{
+				"type": "affinity",
+				"id": "mio",
+				"delta": 1
+			},
+			{
+				"type": "train",
+				"name": "rapport",
+				"xp": 1
+			}
+		]
+	},
+	{
+		"id": "talk_ken",
+		"name": "켄과 이야기하기",
+		"slot_cost": 1,
+		"group": "people",
+		"tags": [
+			"talk",
+			"social"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "greeted_residents",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "time",
+				"value": "evening"
+			},
+			{
+				"type": "day_type",
+				"value": "workday"
+			},
+			{
+				"type": "count_max",
+				"key": "talk_ken",
+				"scope": "day",
+				"value": 0
+			}
+		],
+		"dialogues": [
+			{
+				"id": "talk_ken_1",
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "met_ken",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_ken_2",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "ken",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "ken_camera",
+						"value": true
+					},
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "talk_ken_3",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "ken",
+						"value": 4
+					},
+					{
+						"type": "flag",
+						"key": "ken_camera",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_photo"
+					}
+				]
+			},
+			{
+				"id": "talk_ken_4",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "ken",
+						"value": 6
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "resource",
+						"name": "money",
+						"delta": 8000
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 2
+					}
+				]
+			},
+			{
+				"id": "talk_ken_chat_a",
+				"random": true
+			},
+			{
+				"id": "talk_ken_chat_b",
+				"random": true
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 1
+			},
+			{
+				"type": "affinity",
+				"id": "ken",
+				"delta": 1
+			},
+			{
+				"type": "train",
+				"name": "rapport",
+				"xp": 1
+			}
+		]
+	},
+	{
+		"id": "talk_wei",
+		"name": "웨이와 이야기하기",
+		"slot_cost": 1,
+		"group": "people",
+		"tags": [
+			"talk",
+			"social"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "greeted_residents",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "weekday",
+				"values": [
+					2,
+					4,
+					6
+				]
+			},
+			{
+				"type": "count_max",
+				"key": "talk_wei",
+				"scope": "day",
+				"value": 0
+			}
+		],
+		"dialogues": [
+			{
+				"id": "talk_wei_1",
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "met_wei",
+						"value": true
+					},
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "talk_wei_2",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "wei",
+						"value": 2
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "wei_study",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_wei_3",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "wei",
+						"value": 4
+					},
+					{
+						"type": "flag",
+						"key": "wei_study",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "know_temple",
+						"value": false
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_notebook"
+					},
+					{
+						"type": "flag",
+						"key": "know_temple",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_wei_3_known",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "wei",
+						"value": 4
+					},
+					{
+						"type": "flag",
+						"key": "wei_study",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "know_temple",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_notebook"
+					}
+				]
+			},
+			{
+				"id": "talk_wei_4",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "wei",
+						"value": 6
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 2
+					},
+					{
+						"type": "train",
+						"name": "composure",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "talk_wei_chat_a",
+				"random": true
+			},
+			{
+				"id": "talk_wei_chat_b",
+				"random": true
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 1
+			},
+			{
+				"type": "affinity",
+				"id": "wei",
+				"delta": 1
+			},
+			{
+				"type": "train",
+				"name": "rapport",
+				"xp": 1
+			}
+		]
+	},
+	{
+		"id": "talk_sato",
+		"name": "사토 씨와 이야기하기",
+		"slot_cost": 1,
+		"group": "people",
+		"tags": [
+			"talk",
+			"social"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "greeted_residents",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "weekday",
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6
+				]
+			},
+			{
+				"type": "count_max",
+				"key": "talk_sato",
+				"scope": "day",
+				"value": 0
+			}
+		],
+		"dialogues": [
+			{
+				"id": "talk_sato_1",
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "met_sato",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "know_street",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_sato_2",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "sato",
+						"value": 2
+					},
+					{
+						"type": "flag",
+						"key": "know_temple",
+						"value": false
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "know_temple",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_sato_2_known",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "sato",
+						"value": 2
+					},
+					{
+						"type": "flag",
+						"key": "know_temple",
+						"value": true
+					}
+				],
+				"once": true
+			},
+			{
+				"id": "talk_sato_3",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "sato",
+						"value": 4
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "clue",
+						"id": "haruka_key"
+					}
+				]
+			},
+			{
+				"id": "talk_sato_4",
+				"if": [
+					{
+						"type": "affinity_min",
+						"id": "sato",
+						"value": 6
+					},
+					{
+						"type": "clue",
+						"id": "haruka_ema"
+					},
+					{
+						"type": "clue",
+						"id": "haruka_memo"
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "haruka_truth",
+						"value": true
+					},
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 2
+					}
+				]
+			},
+			{
+				"id": "talk_sato_oldman",
+				"if": [
+					{
+						"type": "flag",
+						"key": "oldman_seen",
+						"value": true
+					},
+					{
+						"type": "flag",
+						"key": "heard_haruka",
+						"value": true
+					}
+				],
+				"once": true,
+				"effects": [
+					{
+						"type": "flag",
+						"key": "sato_told_clock",
+						"value": true
+					}
+				]
+			},
+			{
+				"id": "talk_sato_chat_a",
+				"random": true
+			},
+			{
+				"id": "talk_sato_chat_b",
+				"random": true
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 1
+			},
+			{
+				"type": "affinity",
+				"id": "sato",
+				"delta": 1
+			},
+			{
+				"type": "train",
+				"name": "rapport",
+				"xp": 1
+			}
+		]
+	},
+	{
+		"id": "register_address",
+		"name": "구청에서 전입신고",
+		"slot_cost": 1,
+		"group": "out",
+		"tags": [
+			"errand"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "registered",
+				"value": false
+			}
+		],
+		"conditions": [
+			{
+				"type": "day_type",
+				"value": "workday"
+			},
+			{
+				"type": "time",
+				"value": "day"
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -1
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "flag",
+				"key": "registered",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "composure",
+				"xp": 3
+			}
+		],
+		"go_to": "register_office"
+	},
+	{
+		"id": "join_insurance",
+		"name": "건강보험 가입",
+		"slot_cost": 1,
+		"group": "out",
+		"tags": [
+			"errand"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "registered",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "insured",
+				"value": false
+			}
+		],
+		"conditions": [
+			{
+				"type": "day_type",
+				"value": "workday"
+			},
+			{
+				"type": "time",
+				"value": "day"
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "money",
+				"delta": -2000
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "flag",
+				"key": "insured",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "japanese",
+				"xp": 3
+			}
+		],
+		"go_to": "insurance_office"
+	},
+	{
+		"id": "open_account",
+		"name": "우체국에서 계좌 개설",
+		"slot_cost": 1,
+		"group": "out",
+		"tags": [
+			"errand"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "registered",
+				"value": true
+			},
+			{
+				"type": "flag",
+				"key": "bank_account",
+				"value": false
+			}
+		],
+		"conditions": [
+			{
+				"type": "day_type",
+				"value": "workday"
+			},
+			{
+				"type": "time",
+				"value": "day"
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -1
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": -1
+			},
+			{
+				"type": "flag",
+				"key": "bank_account",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "composure",
+				"xp": 2
+			}
+		],
+		"go_to": "post_office"
+	},
+	{
+		"id": "go_shopping",
+		"name": "장 보러 가기",
+		"slot_cost": 1,
+		"group": "out",
+		"tags": [
+			"outing",
+			"shop"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "groceries_done",
+				"value": false
+			}
+		],
+		"dialogue": "action_shopping",
+		"effects": [
+			{
+				"type": "resource",
+				"name": "money",
+				"delta": -5000
+			},
+			{
+				"type": "resource",
+				"name": "food",
+				"delta": 7
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 1
+			},
+			{
+				"type": "flag",
+				"key": "groceries_done",
+				"value": true
+			},
+			{
+				"type": "train",
+				"name": "observation",
+				"xp": 3
+			}
+		],
+		"go_to": "investigation"
+	},
+	{
+		"id": "go_out",
+		"name": "상점가로 나가기",
+		"slot_cost": 1,
+		"group": "out",
+		"tags": [
+			"leisure",
+			"outing"
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 1
+			},
+			{
+				"type": "train",
+				"name": "observation",
+				"xp": 2
+			}
+		],
+		"go_to": "investigation"
+	},
+	{
+		"id": "go_temple",
+		"name": "절 경내로 산책",
+		"slot_cost": 1,
+		"group": "out",
+		"tags": [
+			"leisure",
+			"outing"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "know_temple",
+				"value": true
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 2
+			},
+			{
+				"type": "train",
+				"name": "observation",
+				"xp": 1
+			}
+		],
+		"go_to": "temple"
+	},
+	{
+		"id": "go_river",
+		"name": "강변 산책로",
+		"slot_cost": 1,
+		"group": "out",
+		"tags": [
+			"leisure",
+			"outing"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "settled",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "stat_min",
+				"name": "observation",
+				"value": 2
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 2
+			},
+			{
+				"type": "train",
+				"name": "observation",
+				"xp": 1
+			}
+		],
+		"go_to": "riverside"
+	},
+	{
+		"id": "day_trip",
+		"name": "하루 종일 근교 나들이",
+		"slot_cost": 2,
+		"full_day": true,
+		"group": "out",
+		"tags": [
+			"leisure",
+			"outing"
+		],
+		"visible_if": [
+			{
+				"type": "flag",
+				"key": "registered",
+				"value": true
+			}
+		],
+		"conditions": [
+			{
+				"type": "day_type",
+				"value": "day_off"
+			}
+		],
+		"effects": [
+			{
+				"type": "resource",
+				"name": "money",
+				"delta": -4000
+			},
+			{
+				"type": "resource",
+				"name": "stamina",
+				"delta": -2
+			},
+			{
+				"type": "resource",
+				"name": "mind",
+				"delta": 6
+			},
+			{
+				"type": "train",
+				"name": "observation",
+				"xp": 3
+			}
+		],
+		"dialogues": [
+			{
+				"id": "day_trip_cold",
+				"random": true,
+				"if": [
+					{
+						"type": "climate",
+						"value": "cold"
+					}
+				],
+				"effects": [
+					{
+						"type": "resource",
+						"name": "mind",
+						"delta": 1
+					}
+				]
+			},
+			{
+				"id": "day_trip_warm",
+				"random": true,
+				"if": [
+					{
+						"type": "climate",
+						"value": "cold",
+						"not": true
+					}
+				],
+				"effects": [
+					{
+						"type": "train",
+						"name": "observation",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "day_trip_sign",
+				"random": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "japanese",
+						"xp": 1
+					}
+				]
+			},
+			{
+				"id": "day_trip_shop",
+				"random": true,
+				"effects": [
+					{
+						"type": "train",
+						"name": "rapport",
+						"xp": 1
+					}
+				]
+			}
+		]
+	}
+]

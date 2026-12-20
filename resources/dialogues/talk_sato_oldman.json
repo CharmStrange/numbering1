@@ -1,0 +1,11 @@
+[
+	{"speaker": "사토 씨", "text": "상점가에 다녀왔군요. 벤치에 앉은 영감님은 만났어요?"},
+	{"speaker": "", "text": "네, 말은 거의 못 붙였지만요.", "if": [{"type": "flag", "key": "oldman_talked", "value": false}]},
+	{"speaker": "사토 씨", "text": "마쓰다 영감님이에요. 지금은 닫았지만 시계점 주인이죠. 십 년 넘게 이 동네 시계는 다 그 손을 거쳤어요.", "if": [{"type": "flag", "key": "oldman_talked", "value": false}]},
+	{"speaker": "", "text": "네, 마쓰다 씨라고 하더군요. 시계점 주인이었다고요.", "if": [{"type": "flag", "key": "oldman_talked", "value": true}]},
+	{"speaker": "사토 씨", "text": "그래요. 십 년 넘게 이 동네 시계는 다 그 손을 거쳤어요.", "if": [{"type": "flag", "key": "oldman_talked", "value": true}]},
+	{"speaker": "사토 씨", "text": "하루카도 떠나기 전에 시계를 한 개 맡겼다고 했어요. 그 얘기를 꺼내면 영감님은 꼭 입을 닫지만.", "if": [{"type": "flag", "key": "oldman_tag", "value": false}]},
+	{"speaker": "사토 씨", "text": "하루카가 떠나기 전에 시계를 맡겼다고 했었는데, 벌써 거기까지 보셨군요. 그 얘기를 꺼내면 영감님은 꼭 입을 닫아요.", "if": [{"type": "flag", "key": "oldman_tag", "value": true}]},
+	{"speaker": "", "text": "가게는 왜 닫은 건가요?"},
+	{"speaker": "사토 씨", "text": "호호, 그건 나도 몰라요. 아니, 알아도 내 입으로 할 얘기가 아니에요."}
+]

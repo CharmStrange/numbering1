@@ -1,0 +1,113 @@
+[
+	{
+		"id": "g1_talk",
+		"name": "입주민과 2번 이야기하기",
+		"conditions": [{"type": "count_min", "key": "tag:talk", "scope": "week", "value": 2}],
+		"week": [1, 1],
+		"rewards": [{"type": "resource", "name": "mind", "delta": 2}]
+	},
+	{
+		"id": "g1_study",
+		"name": "일본어 공부 2번",
+		"conditions": [{"type": "count_min", "key": "tag:study", "scope": "week", "value": 2}],
+		"week": [1, 1],
+		"rewards": [
+			{"type": "train", "name": "japanese", "xp": 1},
+			{"type": "resource", "name": "mind", "delta": 1}
+		]
+	},
+	{
+		"id": "g2_work",
+		"name": "일 3번 하기",
+		"conditions": [{"type": "count_min", "key": "tag:work", "scope": "week", "value": 3}],
+		"week": [2, 2],
+		"rewards": [
+			{"type": "resource", "name": "mind", "delta": 2},
+			{"type": "train", "name": "composure", "xp": 1}
+		]
+	},
+	{
+		"id": "g2_talk",
+		"name": "입주민과 3번 이야기하기",
+		"conditions": [{"type": "count_min", "key": "tag:talk", "scope": "week", "value": 3}],
+		"week": [2, 2],
+		"rewards": [
+			{"type": "train", "name": "rapport", "xp": 2},
+			{"type": "resource", "name": "mind", "delta": 1}
+		]
+	},
+	{
+		"id": "g2_study",
+		"name": "일본어 공부 2번",
+		"conditions": [{"type": "count_min", "key": "tag:study", "scope": "week", "value": 2}],
+		"week": [2, 2],
+		"rewards": [
+			{"type": "train", "name": "japanese", "xp": 1},
+			{"type": "resource", "name": "stamina", "delta": 1}
+		]
+	},
+	{
+		"id": "g3_work",
+		"name": "일 4번 하기",
+		"conditions": [{"type": "count_min", "key": "tag:work", "scope": "week", "value": 4}],
+		"week": [3, 3],
+		"rewards": [
+			{"type": "resource", "name": "money", "delta": 3000},
+			{"type": "train", "name": "composure", "xp": 1}
+		]
+	},
+	{
+		"id": "g3_talk",
+		"name": "입주민과 4번 이야기하기",
+		"conditions": [{"type": "count_min", "key": "tag:talk", "scope": "week", "value": 4}],
+		"week": [3, 3],
+		"rewards": [
+			{"type": "train", "name": "rapport", "xp": 2},
+			{"type": "resource", "name": "mind", "delta": 1}
+		]
+	},
+	{
+		"id": "g3_out",
+		"name": "밖에서 산책하기 2번",
+		"conditions": [{"type": "count_min", "key": "tag:outing", "scope": "week", "value": 2}],
+		"week": [3, 3],
+		"rewards": [
+			{"type": "resource", "name": "mind", "delta": 2},
+			{"type": "train", "name": "observation", "xp": 1}
+		]
+	},
+	{
+		"id": "g3_clue",
+		"name": "하루카의 흔적 2개 찾기",
+		"conditions": [{"type": "clue_count_min", "prefix": "haruka_", "value": 2}],
+		"week": [3, 3],
+		"rewards": [{"type": "resource", "name": "mind", "delta": 2}]
+	},
+	{
+		"id": "g4_work",
+		"name": "일 3번 하기",
+		"conditions": [{"type": "count_min", "key": "tag:work", "scope": "week", "value": 3}],
+		"week": [4, 4],
+		"rewards": [
+			{"type": "resource", "name": "mind", "delta": 2},
+			{"type": "train", "name": "composure", "xp": 1}
+		]
+	},
+	{
+		"id": "g4_clue",
+		"name": "하루카의 흔적 4개 찾기",
+		"conditions": [{"type": "clue_count_min", "prefix": "haruka_", "value": 4}],
+		"week": [4, 4],
+		"rewards": [{"type": "resource", "name": "mind", "delta": 3}]
+	},
+	{
+		"id": "g4_bill",
+		"name": "월세·관리비 65,000엔 마련하기",
+		"conditions": [{"type": "resource_min", "name": "money", "value": 65000}],
+		"week": [4, 4],
+		"rewards": [
+			{"type": "resource", "name": "mind", "delta": 2},
+			{"type": "train", "name": "composure", "xp": 1}
+		]
+	}
+]

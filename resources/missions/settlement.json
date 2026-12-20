@@ -1,0 +1,8 @@
+[
+	{"name": "입주민에게 인사하기", "flag": "greeted_residents"},
+	{"name": "구청에서 전입신고", "flag": "registered", "note": "평일 낮 · 11/27까지"},
+	{"name": "건강보험 가입", "flag": "insured"},
+	{"name": "우체국에서 계좌 개설", "flag": "bank_account"},
+	{"name": "아르바이트 구하기", "flag": "job_hired"},
+	{"name": "장 보러 가기", "flag": "groceries_done"}
+]

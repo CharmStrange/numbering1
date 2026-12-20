@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://7w83ye1wcifv" path="res://assets/raincloud.svg" id="1_obj"]
+[ext_resource type="Script" uid="uid://obicaysnrtxn" path="res://scripts/locations/interactables.gd" id="2_int"]
+[ext_resource type="Script" uid="uid://ch0i6ktk3lii" path="res://scripts/locations/location_scene.gd" id="3_loc"]
+[ext_resource type="Texture2D" uid="uid://cns0iwkh0jy85" path="res://assets/investigate.png" id="4_cur"]
+[ext_resource type="Script" uid="uid://coayoby8gpnkb" path="res://scripts/locations/cursor.gd" id="5_cur"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_obj"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cur"]
+radius = 13.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="World" type="Node2D" parent="."]
+script = ExtResource("3_loc")
+exit_id = &"action_apply_bookstore"
+next_screen = &"hub"
+intro_dialogue = "bookstore_intro"
+
+[node name="Interactables" type="Node2D" parent="World"]
+
+[node name="Notice" type="Area2D" parent="World/Interactables"]
+position = Vector2(260, 260)
+script = ExtResource("2_int")
+display_name = "모집 공고"
+interaction_id = &"bookstore_notice"
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/Notice"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_obj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/Notice"]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="Label" type="Label" parent="World/Interactables/Notice"]
+mouse_filter = 2
+offset_left = -100.0
+offset_top = 28.0
+offset_right = 100.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 4
+text = "모집 공고"
+horizontal_alignment = 1
+
+[node name="Shelf" type="Area2D" parent="World/Interactables"]
+position = Vector2(640, 420)
+script = ExtResource("2_int")
+display_name = "서가"
+interaction_id = &"bookstore_shelf"
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/Shelf"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_obj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/Shelf"]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="Label" type="Label" parent="World/Interactables/Shelf"]
+mouse_filter = 2
+offset_left = -100.0
+offset_top = 28.0
+offset_right = 100.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 4
+text = "서가"
+horizontal_alignment = 1
+
+[node name="Owner" type="Area2D" parent="World/Interactables"]
+position = Vector2(1040, 300)
+script = ExtResource("2_int")
+display_name = "주인"
+interaction_id = &"action_apply_bookstore"
+required_id = &"bookstore_notice"
+locked_dialogue = "bookstore_locked"
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Interactables/Owner"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_obj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Interactables/Owner"]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="Label" type="Label" parent="World/Interactables/Owner"]
+mouse_filter = 2
+offset_left = -100.0
+offset_top = 28.0
+offset_right = 100.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 4
+text = "주인"
+horizontal_alignment = 1
+
+[node name="Cursor" type="Area2D" parent="World"]
+position = Vector2(640, 360)
+script = ExtResource("5_cur")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Cursor"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_cur")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cursor"]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_cur")

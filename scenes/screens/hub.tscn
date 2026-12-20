@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://cchxsc033nlr6"]
+
+[ext_resource type="Script" uid="uid://w8v6u8c57min" path="res://scripts/screens/hub.gd" id="1_hub"]
+[ext_resource type="PackedScene" path="res://scenes/parts/cursor.tscn" id="2_cur"]
+[ext_resource type="PackedScene" path="res://scenes/parts/interactable.tscn" id="3_int"]
+[ext_resource type="PackedScene" uid="uid://bx3g13sb3bsm7" path="res://scenes/parts/tutorial.tscn" id="4_7wvbm"]
+
+[node name="Hub" type="Node2D" unique_id=252717326]
+script = ExtResource("1_hub")
+
+[node name="World" type="Node2D" parent="." unique_id=478399090]
+
+[node name="Backdrop" type="ColorRect" parent="World" unique_id=1422291099]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.16, 0.14, 0.13, 1)
+
+[node name="Background" type="Sprite2D" parent="World" unique_id=1608074810]
+
+[node name="Interactables" type="Node2D" parent="World" unique_id=374794060]
+
+[node name="Bed" parent="World/Interactables" unique_id=1168667130 instance=ExtResource("3_int")]
+position = Vector2(293, 379)
+display_name = "침대"
+interaction_id = &"hub_bed"
+
+[node name="Label" type="Label" parent="World/Interactables/Bed" unique_id=133763205]
+offset_left = -30.0
+offset_top = 24.0
+offset_right = 30.0
+offset_bottom = 50.0
+text = "침대"
+horizontal_alignment = 1
+
+[node name="Cursor" parent="World" unique_id=1228679958 instance=ExtResource("2_cur")]
+position = Vector2(640, 360)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1013209080]
+
+[node name="StatusBar" type="MarginContainer" parent="UI" unique_id=900402652]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="UI/StatusBar" unique_id=880675308]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 44
+
+[node name="DateBox" type="VBoxContainer" parent="UI/StatusBar/Row" unique_id=1349172971]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="WeekLabel" type="Label" parent="UI/StatusBar/Row/DateBox" unique_id=1965134278]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 34
+text = "11월 16일 월요일"
+
+[node name="DateSubLabel" type="Label" parent="UI/StatusBar/Row/DateBox" unique_id=1045579683]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "1주차 · 평일"
+
+[node name="TimeBox" type="VBoxContainer" parent="UI/StatusBar/Row" unique_id=345613831]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="TimeCaption" type="Label" parent="UI/StatusBar/Row/TimeBox" unique_id=1982985253]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "시간"
+horizontal_alignment = 2
+
+[node name="SlotsLabel" type="Label" parent="UI/StatusBar/Row/TimeBox" unique_id=1062144638]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "낮 ●●"
+horizontal_alignment = 2
+
+[node name="MoneyBox" type="VBoxContainer" parent="UI/StatusBar/Row" unique_id=1108938685]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="MoneyCaption" type="Label" parent="UI/StatusBar/Row/MoneyBox" unique_id=1717570628]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "소지금"
+horizontal_alignment = 2
+
+[node name="MoneyLabel" type="Label" parent="UI/StatusBar/Row/MoneyBox" unique_id=714799811]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "¥0"
+horizontal_alignment = 2
+
+[node name="StaminaBox" type="VBoxContainer" parent="UI/StatusBar/Row" unique_id=2077040445]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="StaminaCaption" type="Label" parent="UI/StatusBar/Row/StaminaBox" unique_id=63863782]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "체력"
+horizontal_alignment = 2
+
+[node name="StaminaLabel" type="Label" parent="UI/StatusBar/Row/StaminaBox" unique_id=1772404873]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 2
+
+[node name="StaminaPips" type="Label" parent="UI/StatusBar/Row/StaminaBox" unique_id=363149284]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 2
+
+[node name="MindBox" type="VBoxContainer" parent="UI/StatusBar/Row" unique_id=735055229]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="MindCaption" type="Label" parent="UI/StatusBar/Row/MindBox" unique_id=1813613738]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "마음"
+horizontal_alignment = 2
+
+[node name="MindLabel" type="Label" parent="UI/StatusBar/Row/MindBox" unique_id=1281682854]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 2
+
+[node name="MindPips" type="Label" parent="UI/StatusBar/Row/MindBox" unique_id=977120017]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.55)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 2
+
+[node name="ActionMenu" type="PanelContainer" parent="UI" unique_id=973864160]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -276.0
+offset_top = -150.0
+offset_right = -24.0
+offset_bottom = 150.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="UI/ActionMenu" unique_id=915405322]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Rows" type="VBoxContainer" parent="UI/ActionMenu/Margin" unique_id=1148531413]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="MenuTitle" type="Label" parent="UI/ActionMenu/Margin/Rows" unique_id=224189085]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "오늘의 행동"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="UI/ActionMenu/Margin/Rows" unique_id=1257129028]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ToastLabel" type="Label" parent="UI" unique_id=421500378]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 108.0
+offset_right = 340.0
+offset_bottom = 148.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="ChecklistPanel" type="PanelContainer" parent="UI" unique_id=1555702981]
+offset_left = 24.0
+offset_top = 112.0
+offset_right = 324.0
+offset_bottom = 112.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="UI/ChecklistPanel" unique_id=2139684069]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="Rows" type="VBoxContainer" parent="UI/ChecklistPanel/Margin" unique_id=34432153]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ChecklistTitle" type="Label" parent="UI/ChecklistPanel/Margin/Rows" unique_id=416222076]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "입주 후 할 일"
+horizontal_alignment = 1
+
+[node name="ChecklistLabel" type="Label" parent="UI/ChecklistPanel/Margin/Rows" unique_id=71904061]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(268, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "할 일 목록"
+autowrap_mode = 3
+
+[node name="Tutorial" parent="UI" unique_id=1620117795 instance=ExtResource("4_7wvbm")]

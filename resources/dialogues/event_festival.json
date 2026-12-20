@@ -1,0 +1,16 @@
+[
+	{"speaker": "", "text": "오늘은 근로감사의 날. 상점가는 평소보다 시끌벅적했다."},
+	{"speaker": "사토 씨", "text": "오늘은 다 같이 먹어요. 노동에 감사하는 날이니까요.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "관리인", "text": "오늘은 다 같이 먹어요. 노동에 감사하는 날이니까요.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": "", "text": "오랜만에 입주민 전원이 한 상에 앉았다."},
+	{"speaker": "", "text": "미오는 졸린 눈으로 젓가락을 들었다.", "if": [{"type": "flag", "key": "met_mio", "value": true}]},
+	{"speaker": "", "text": "야간 근무를 마친 듯한 여자가 졸린 눈으로 젓가락을 들었다.", "if": [{"type": "flag", "key": "met_mio", "value": false}]},
+	{"speaker": "", "text": "켄은 모니터를 옆에 두고 앉았다.", "if": [{"type": "flag", "key": "met_ken", "value": true}]},
+	{"speaker": "", "text": "모니터를 옆에 둔 남자가 구석에 자리를 잡았다.", "if": [{"type": "flag", "key": "met_ken", "value": false}]},
+	{"speaker": "", "text": "웨이는 단어장을 접어 두었다.", "if": [{"type": "flag", "key": "met_wei", "value": true}]},
+	{"speaker": "", "text": "단어장을 든 청년이 책을 접어 두었다.", "if": [{"type": "flag", "key": "met_wei", "value": false}]},
+	{"speaker": "웨이", "text": "건배는 일본어로 뭐라고 하죠?", "if": [{"type": "flag", "key": "met_wei", "value": true}]},
+	{"speaker": "낯선 청년", "text": "건배는 일본어로 뭐라고 하죠?", "if": [{"type": "flag", "key": "met_wei", "value": false}]},
+	{"speaker": 0, "text": "'かんぱい'요."},
+	{"speaker": "", "text": "웃음소리가 오래 이어졌다."}
+]

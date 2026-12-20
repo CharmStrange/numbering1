@@ -1,0 +1,7 @@
+[
+	{"speaker": "", "text": "월세와 관리비를 다 내지 못했다. 사토 씨는 아무 말 없이 영수증만 건넸다.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "", "text": "월세와 관리비를 다 내지 못했다. 관리인은 아무 말 없이 영수증만 건넸다.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": "사토 씨", "text": "다음에 한꺼번에 내도 돼요. 대신 끼니는 거르지 말아요.", "if": [{"type": "flag", "key": "met_sato", "value": true}]},
+	{"speaker": "관리인", "text": "다음에 한꺼번에 내도 돼요. 대신 끼니는 거르지 말아요.", "if": [{"type": "flag", "key": "met_sato", "value": false}]},
+	{"speaker": 0, "text": "...죄송합니다. 다음 달엔 꼭."}
+]

@@ -1,0 +1,304 @@
+{
+	"layers": [
+		{
+			"if": [
+				{
+					"type": "time",
+					"value": "evening"
+				}
+			],
+			"tint": "#2b2347",
+			"strength": 0.45,
+			"set": {
+				"sign_alpha": 0.3,
+				"sign_tone": "light"
+			}
+		},
+		{
+			"if": [
+				{
+					"type": "climate",
+					"value": "cold"
+				}
+			],
+			"tint": "#9fb4c8",
+			"strength": 0.12
+		},
+		{
+			"if": [
+				{
+					"type": "climate",
+					"value": "rainy"
+				}
+			],
+			"tint": "#7d8a96",
+			"strength": 0.18
+		},
+		{
+			"if": [
+				{
+					"type": "season",
+					"values": [
+						"summer"
+					]
+				}
+			],
+			"tint": "#ffd9a0",
+			"strength": 0.1
+		}
+	],
+	"profiles": {
+		"investigation": {
+			"palette": {
+				"top": "#7f9db5",
+				"bottom": "#d8c9a8",
+				"ground": "#8a7a64",
+				"accent": "#e0a458",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "商店街",
+				"sub": "스가모 상점가"
+			},
+			"motif": "arcade",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"investigation_object1": "八百屋",
+				"investigation_object2": "ベンチ",
+				"investigation_object3": "家",
+				"investigation_object4": "時計",
+				"investigation_object5": "肉",
+				"investigation_object6": "掲示板"
+			}
+		},
+		"riverside": {
+			"palette": {
+				"top": "#9ec3d6",
+				"bottom": "#e6efe9",
+				"ground": "#6f9a74",
+				"accent": "#4f8fb0",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "川",
+				"sub": "강변 산책로"
+			},
+			"motif": "water",
+			"ground_y": 0.7,
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"river_bench": "ベンチ",
+				"river_vending": "自販機",
+				"river_fisher": "釣り",
+				"river_exit": "戻る"
+			}
+		},
+		"temple": {
+			"palette": {
+				"top": "#c9b99a",
+				"bottom": "#efe6d2",
+				"ground": "#7a6f5a",
+				"accent": "#b5483a",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "寺",
+				"sub": "절 경내"
+			},
+			"motif": "none",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"temple_jizo": "地蔵",
+				"temple_ema": "絵馬",
+				"temple_monk": "僧",
+				"temple_exit": "戻る"
+			}
+		},
+		"register_office": {
+			"palette": {
+				"top": "#cfd8e0",
+				"bottom": "#f2f2ee",
+				"ground": "#9aa3ab",
+				"accent": "#3f6ea8",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "区役所",
+				"sub": "구청"
+			},
+			"motif": "grid",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"register_ticket": "発券機",
+				"action_register": "窓口"
+			}
+		},
+		"insurance_office": {
+			"palette": {
+				"top": "#cfdcd6",
+				"bottom": "#f0f4f1",
+				"ground": "#9aa8a0",
+				"accent": "#4d9a7a",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "保険",
+				"sub": "건강보험 창구"
+			},
+			"motif": "grid",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"insurance_guide": "案内",
+				"action_insurance": "窓口"
+			}
+		},
+		"post_office": {
+			"palette": {
+				"top": "#e3d6d2",
+				"bottom": "#f6f1ee",
+				"ground": "#a89c98",
+				"accent": "#c8453a",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "郵便局",
+				"sub": "우체국"
+			},
+			"motif": "grid",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"account_atm": "ATM",
+				"action_account": "窓口"
+			}
+		},
+		"convenience_store": {
+			"palette": {
+				"top": "#cfe0e4",
+				"bottom": "#f3f6f6",
+				"ground": "#9fb0b3",
+				"accent": "#2f9aa6",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "コンビニ",
+				"sub": "편의점"
+			},
+			"motif": "grid",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"store_notice": "募集",
+				"store_shelf": "棚",
+				"store_register": "レジ",
+				"action_apply_job": "店長"
+			}
+		},
+		"ramen_shop": {
+			"palette": {
+				"top": "#6d5648",
+				"bottom": "#c9a98a",
+				"ground": "#5a4638",
+				"accent": "#c8452d",
+				"ink": "#f4ead8"
+			},
+			"sign": {
+				"text": "ラーメン",
+				"sub": "라멘집"
+			},
+			"motif": "none",
+			"sign_tone": "light",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"ramen_notice": "募集",
+				"ramen_kitchen": "厨房",
+				"ramen_ticket": "食券機",
+				"action_apply_ramen": "店長"
+			}
+		},
+		"used_bookstore": {
+			"palette": {
+				"top": "#b9a78a",
+				"bottom": "#e6d9bd",
+				"ground": "#74644a",
+				"accent": "#8a6a3b",
+				"ink": "#1f2430"
+			},
+			"sign": {
+				"text": "古本",
+				"sub": "중고서점"
+			},
+			"motif": "grid",
+			"marker": {
+				"shape": "ring",
+				"radius": 15,
+				"hide_sprites": true
+			},
+			"show_signs": true,
+			"signs": {
+				"bookstore_notice": "募集",
+				"bookstore_shelf": "本棚",
+				"action_apply_bookstore": "店主"
+			}
+		},
+		"scene_dark": {
+			"palette": {
+				"top": "#141a2b",
+				"bottom": "#2a3350",
+				"ground": "#10131f",
+				"accent": "#8fa8d8",
+				"ink": "#e8ecf8"
+			},
+			"motif": "none",
+			"sign_tone": "light"
+		},
+		"scene_paper": {
+			"palette": {
+				"top": "#efe5d0",
+				"bottom": "#f7f1e3",
+				"ground": "#d9ccb0",
+				"accent": "#b5483a",
+				"ink": "#1f2430"
+			},
+			"motif": "none"
+		}
+	}
+}

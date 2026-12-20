@@ -1,0 +1,85 @@
+[
+	{
+		"speaker": "", 
+		"text": "11월 중순, 도쿄.\n커다란 캐리어 하나에 무거운 배낭을 힘들게 이끌고 도착한 도시.",
+		"background": ""
+	},
+	
+	{
+		"speaker": "", 
+		"text": "스가모 역에서 내려, 지도 앱을 켜고 열심히 목적지까지 걸었다.",
+		"background": ""
+	},
+	
+	{
+		"speaker": "", 
+		"text": "따뜻하고 정겨운 상점가를 지나,\n고즈넉한 신사들을 둘러보고\n드디어 1년간 살 집이 있는 주택가로 들어섰다.",
+		"background": ""
+	},
+	
+	{
+		"speaker": 0, 
+		"text": "...여기가 맞나?",
+		"background": "res://assets/icon.svg"
+	},
+	
+	{
+		"speaker": 0, 
+		"text": "쉐어 하우스긴 한데... 어디보자,\n외관만 봐서는 잘 모르겠네...",
+		"background": "res://assets/icon.svg"
+	},
+	
+	{
+		"speaker": 0, 
+		"text": "완전 주택밖에 없는 골목에, 쉐어 하우스도 옛 주택을 개조했다던 곳이니 뭐...",
+		"background": "res://assets/icon.svg"
+	},
+	
+	{
+		"speaker": "", 
+		"text": "인터넷으로 그렇게 많이 확인했던 곳인데,\n막상 실제 와 눈으로 찾으려니 쉽지는 않았다.",
+		"background": ""
+	},
+	
+	{
+		"speaker": "", 
+		"text": "한국에서 오후 비행기를 타고 온 탓에,\n하늘은 이미 어두워진지 오래다.",
+		"background": "res://assets/icon.svg"
+	},
+	
+	{
+		"speaker": "", 
+		"text": "익숙했던 인터넷 화면을 열고,\n쉐어 하우스의 외관을 확인하며 주변을 둘러봤다.",
+		"background": "res://assets/icon.svg"
+	},
+	
+	{
+		"speaker": "", 
+		"text": "아, 이거 맞네.",
+		"background": "res://assets/icon.svg"
+	},
+	
+	{
+		"speaker": "", 
+		"text": "실은 계약서 확인과 작성,\n그리고 입주는 내일이다.",
+		"background": ""
+	},
+	
+	{
+		"speaker": 0, 
+		"text": "얼른 체크인하러 가야겠다.",
+		"background": ""
+	},
+	
+	{
+		"speaker": "", 
+		"text": "하룻밤 짧게 잘 캡슐 호텔을 예약했다.\n역에서 여기까지 오는 길로, 조금만 더 가면 나온다.",
+		"background": ""
+	},
+	
+	{
+		"speaker": 0, 
+		"text": "슬슬 다 와 가네...",
+		"background": ""
+	}
+]

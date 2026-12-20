@@ -1,0 +1,280 @@
+[
+ {
+  "kind": "resident",
+  "id": "mio",
+  "name": "미오",
+  "met_flag": "met_mio",
+  "where": "저녁 · 일월수목토",
+  "steps": [
+   {
+    "affinity": 0,
+    "scenes": [
+     "talk_mio_1"
+    ],
+    "label": "첫 만남",
+    "needs": []
+   },
+   {
+    "affinity": 2,
+    "scenes": [
+     "talk_mio_2",
+     "talk_mio_2_heard"
+    ],
+    "label": "두 번째 이야기",
+    "needs": []
+   },
+   {
+    "affinity": 4,
+    "scenes": [
+     "talk_mio_3"
+    ],
+    "label": "세 번째 이야기",
+    "needs": [
+     {
+      "cond": {
+       "type": "flag",
+       "key": "heard_haruka",
+       "value": true
+      },
+      "hint": "하루카라는 이름을 먼저 들어야 한다"
+     }
+    ]
+   },
+   {
+    "affinity": 6,
+    "scenes": [
+     "talk_mio_4"
+    ],
+    "label": "마지막 이야기",
+    "needs": [
+     {
+      "cond": {
+       "type": "clue",
+       "id": "haruka_memo"
+      },
+      "hint": "미오가 건넨 단서를 먼저 손에 넣어야 한다"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "resident",
+  "id": "ken",
+  "name": "켄",
+  "met_flag": "met_ken",
+  "where": "평일 저녁",
+  "steps": [
+   {
+    "affinity": 0,
+    "scenes": [
+     "talk_ken_1"
+    ],
+    "label": "첫 만남",
+    "needs": []
+   },
+   {
+    "affinity": 2,
+    "scenes": [
+     "talk_ken_2"
+    ],
+    "label": "두 번째 이야기",
+    "needs": []
+   },
+   {
+    "affinity": 4,
+    "scenes": [
+     "talk_ken_3"
+    ],
+    "label": "세 번째 이야기",
+    "needs": [
+     {
+      "cond": {
+       "type": "flag",
+       "key": "ken_camera",
+       "value": true
+      },
+      "hint": "켄의 카메라 이야기를 먼저 들어야 한다"
+     },
+     {
+      "cond": {
+       "type": "flag",
+       "key": "heard_haruka",
+       "value": true
+      },
+      "hint": "하루카라는 이름을 먼저 들어야 한다"
+     }
+    ]
+   },
+   {
+    "affinity": 6,
+    "scenes": [
+     "talk_ken_4"
+    ],
+    "label": "마지막 이야기",
+    "needs": []
+   }
+  ]
+ },
+ {
+  "kind": "resident",
+  "id": "wei",
+  "name": "웨이",
+  "met_flag": "met_wei",
+  "where": "화·목·토",
+  "steps": [
+   {
+    "affinity": 0,
+    "scenes": [
+     "talk_wei_1"
+    ],
+    "label": "첫 만남",
+    "needs": []
+   },
+   {
+    "affinity": 2,
+    "scenes": [
+     "talk_wei_2"
+    ],
+    "label": "두 번째 이야기",
+    "needs": []
+   },
+   {
+    "affinity": 4,
+    "scenes": [
+     "talk_wei_3",
+     "talk_wei_3_known"
+    ],
+    "label": "세 번째 이야기",
+    "needs": [
+     {
+      "cond": {
+       "type": "flag",
+       "key": "wei_study",
+       "value": true
+      },
+      "hint": "웨이의 스터디 이야기를 먼저 들어야 한다"
+     },
+     {
+      "cond": {
+       "type": "flag",
+       "key": "heard_haruka",
+       "value": true
+      },
+      "hint": "하루카라는 이름을 먼저 들어야 한다"
+     }
+    ]
+   },
+   {
+    "affinity": 6,
+    "scenes": [
+     "talk_wei_4"
+    ],
+    "label": "마지막 이야기",
+    "needs": []
+   }
+  ]
+ },
+ {
+  "kind": "resident",
+  "id": "sato",
+  "name": "사토 씨",
+  "met_flag": "met_sato",
+  "where": "월~토",
+  "steps": [
+   {
+    "affinity": 0,
+    "scenes": [
+     "talk_sato_1"
+    ],
+    "label": "첫 만남",
+    "needs": []
+   },
+   {
+    "affinity": 2,
+    "scenes": [
+     "talk_sato_2",
+     "talk_sato_2_known"
+    ],
+    "label": "두 번째 이야기",
+    "needs": []
+   },
+   {
+    "affinity": 4,
+    "scenes": [
+     "talk_sato_3"
+    ],
+    "label": "세 번째 이야기",
+    "needs": [
+     {
+      "cond": {
+       "type": "flag",
+       "key": "heard_haruka",
+       "value": true
+      },
+      "hint": "하루카라는 이름을 먼저 들어야 한다"
+     }
+    ]
+   },
+   {
+    "affinity": 6,
+    "scenes": [
+     "talk_sato_4"
+    ],
+    "label": "마지막 이야기",
+    "needs": [
+     {
+      "cond": {
+       "type": "clue",
+       "id": "haruka_memo"
+      },
+      "hint": "미오 쪽의 단서가 먼저 필요하다"
+     },
+     {
+      "cond": {
+       "type": "clue",
+       "id": "haruka_ema"
+      },
+      "hint": "절에서 찾을 것이 남아 있다"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "clue",
+  "id": "haruka_memo",
+  "title": "하루카의 메모",
+  "hint": "미오가 아직 다 말하지 않은 것이 있다"
+ },
+ {
+  "kind": "clue",
+  "id": "haruka_photo",
+  "title": "하루카의 사진",
+  "hint": "켄의 카메라에 무언가 남아 있을지 모른다"
+ },
+ {
+  "kind": "clue",
+  "id": "haruka_notebook",
+  "title": "하루카의 단어장",
+  "hint": "웨이가 쓰는 공책과 닮은 것이 있다"
+ },
+ {
+  "kind": "clue",
+  "id": "haruka_key",
+  "title": "하루카의 열쇠",
+  "hint": "사토 씨가 오래 간직한 물건이 있다"
+ },
+ {
+  "kind": "clue",
+  "id": "haruka_ema",
+  "title": "절의 소원패",
+  "hint": "절에서 눈여겨보면 보이는 것이 있다"
+ },
+ {
+  "kind": "clue",
+  "id": "haruka_bench",
+  "title": "벤치의 편지",
+  "hint": "강가 벤치에서 눈여겨보면 보이는 것이 있다"
+ }
+]
