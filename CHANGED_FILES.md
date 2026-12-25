@@ -144,6 +144,8 @@
 - resources/locations/scenes.json  (12/19: 상점가 반복 대화 보상 20개)
 - resources/dialogues/day_trip_cold.json, day_trip_warm.json, day_trip_sign.json, day_trip_shop.json  (12/19 신규)
 - 삭제: resources/dialogues/flavor_day_trip_a.json, flavor_day_trip_b.json  (프로젝트에서도 지워도 된다)
+- tools/dialogue_lint.py, tools/dialogue_lint_rules.json  (12/24 신규: 대사 품질 린트)
+- resources/dialogues/street_arrive_evening.cold.json, .hot.json, street_exit_evening.cold.json, .hot.json  (12/24 신규: 상점가 저녁 계절 변형)
 - tools/reachability.py  (12/19 신규: 도달 가능성 정적 점검)
 - scripts/save_manager.gd  (12/19 개편: 슬롯 3개+자동 저장, .bak, 버전 이관)
 - scripts/hub.gd  (12/19 수정: 하루 종료 후 autosave 호출)

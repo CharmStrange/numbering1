@@ -1,0 +1,78 @@
+{
+	"_설명": "dialogue_lint.py의 규칙. 이름·플래그·묶음은 이 프로젝트에 맞춘 값이다. names[].flags는 '그 인물의 이름을 안다'는 뜻이 되는 플래그(그 인물과의 첫 만남이 켜는 것 포함)다. 새 인물이 생기면 names에, 같은 인물의 호칭이 여럿이면 alias_groups에 추가한다. 이름 공개 판정은 내레이션·주인공(speaker 0)·화자 이름표에만 적용한다. 다른 인물이 이름을 말해 주는 줄은 '소개'로 보고 통과시킨다.",
+	"speakers_path": "resources/dialogues/speakers.json",
+	"max_len_warn": 75,
+	"max_len_error": 120,
+	"names": [
+		{
+			"name": "사토",
+			"flags": [
+				"met_sato",
+				"know_street",
+				"sato_told_clock"
+			],
+			"affinity": "sato"
+		},
+		{
+			"name": "미오",
+			"flags": [
+				"met_mio"
+			],
+			"affinity": "mio"
+		},
+		{
+			"name": "켄",
+			"flags": [
+				"met_ken"
+			],
+			"affinity": "ken"
+		},
+		{
+			"name": "웨이",
+			"flags": [
+				"met_wei",
+				"wei_study"
+			],
+			"affinity": "wei",
+			"not_words": [
+				"웨이터",
+				"웨이팅"
+			]
+		},
+		{
+			"name": "마쓰다",
+			"flags": [
+				"oldman_talked",
+				"oldman_ask",
+				"oldman_hook",
+				"haruka_truth"
+			],
+			"allow_phrases": [
+				"마쓰다 시계점"
+			]
+		}
+	],
+	"alias_groups": [
+		{
+			"members": [
+				"노인",
+				"벤치의 노인",
+				"마쓰다",
+				"힘 없는 노인"
+			],
+			"exempt_if_sets": [
+				"oldman_talked"
+			]
+		},
+		{
+			"members": [
+				"관리인",
+				"사토 씨",
+				"쉐어 하우스 관리인"
+			],
+			"exempt_if_sets": [
+				"met_sato"
+			]
+		}
+	]
+}

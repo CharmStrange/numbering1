@@ -21,7 +21,7 @@ var _group_edit: LineEdit
 
 
 func _ready() -> void:
-	layer = 100
+	layer = 128   # 화면 전환 페이드(TransitionLayer, 100)보다 위
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build()
 	_root.visible = false

@@ -24,6 +24,7 @@ Godot 실행 검증은 한 번도 하지 않았다. 아래 "검증됨"은 모두
 | GDScript 구문 | 24개 파일 `gdparse` 통과 |
 | 조건·효과 type | 데이터에서 쓰는 조건 18종, 효과 5종이 `gamestate.gd`에 모두 구현됨 |
 | 계절 점검 | 계절 조건 때문에 후보가 전부 사라지는 달 0곳 |
+| 대사 린트 | 대사 172개·544줄, 오류 0, 경고 3(긴 줄: `street_arrive_map`, `street_board_1`, `talk_mio_3`) (12/24) |
 | 도달 가능성 | 조건 454개·효과 422개·장면 목록 45개 분석, 의심 0건 (12/19) |
 | 시각 규칙 점검 | 문제 0건 |
 | 대사 파일 | pack 170개 (변형 파일 포함) |
@@ -123,7 +124,6 @@ pack의 `scripts/`와 루트 사본은 동일하다 (gamestate, hub, dialogue_ru
 ### 해야 할 일
 - 실제 프로젝트 폴더에서 `python3 tools/project_audit.py <루트>` 실행 (위 6개 누락이 사라지는지).
 - Godot 수동 플레이 확인: NEW GAME, 상점가 순서, 행동 버튼의 flavor 대사, 반복 방문 쿨다운, 겨울 대사 노출, 시각 규칙 외관.
-- 상점가 저녁 줄(`street_exit_evening`, `street_arrive_evening`)은 계절 처리를 아직 안 했다.
 - 미지인 주민 내레이션은 임시 문구다.
 - Export 전: `*.json`을 non-resource 필터에 포함, 한글·일본어 글꼴 번들.
 - **저장 (12/19 개편)**: 자동 저장(슬롯 0, 하루가 넘어갈 때 허브가 호출) + 수동 3슬롯, 덮어쓰기 직전 `.bak` 보관(본 파일 손상 시 대신 읽음), 버전 이관표(`_migrations`), 옛 `debug_save.json`은 1번 슬롯으로 가져옴. `save_game()`=1번 슬롯, `load_game()`=가장 최근 저장, `has_save()`=하나라도 있으면 true라 기존 UI는 그대로 동작한다. **슬롯 선택 화면은 아직 없다**(씬 작업 필요). 일시정지 메뉴의 저장·불러오기 버튼은 아직 디버그 빌드에서만 보인다 (`game_pause.gd`의 `for button ... visible = OS.is_debug_build()`를 `skip_button.visible = OS.is_debug_build()` 한 줄로 바꾸면 릴리스에도 보인다). `SAVE_VERSION`을 올릴 때는 `_migrations`에 변환을 등록해야 이전 저장이 열린다.
@@ -154,6 +154,7 @@ pack의 `scripts/`와 루트 사본은 동일하다 (gamestate, hub, dialogue_ru
 | 도구 | 용도 |
 |---|---|
 | `tools/project_audit.py <루트>` | JSON 파싱, 대사 줄 형식, 기본본 없는 변형, 표가 가리키는 대사 누락, 조건·효과 type |
+| `tools/dialogue_lint.py <루트>` | 대사 품질: 숫자 화자 id가 `speakers.json`에 있는지, 이름을 알기 전에 이름을 부르는 줄, 호칭 혼용, 한 줄 길이(경고 75자·오류 120자), 따옴표·괄호 짝, 말줄임표 혼용. 규칙은 `tools/dialogue_lint_rules.json` (새 인물은 `names`에 추가). 결과 오류 0 / 경고 3 (12/24) |
 | `tools/reachability.py <루트>` | 조건은 있는데 채울 방법이 없는 곳(켜는 곳 없는 플래그·단서, 불가능한 횟수·능력치, 게임 기간 밖 조건, 조건 안의 모순, 앞 항목이 뒤를 가리는 장면표) |
 | `tools/season_lint.py [resources 폴더]` | 계절 조건으로 후보가 모두 사라지는 달 탐지 |
 | `tools/visuals_check.py` | 시각 규칙 프로필 일관성 |
