@@ -9,7 +9,9 @@ extends Node2D
 ##
 ## 행동과 이벤트는 모두 데이터 파일에서 읽는다.
 ##   행동   : actions.json     (group: 메뉴 탭, visible_if: 보이는 조건, conditions: 실행 조건, dialogues: 상태에 따라 고르는 장면 목록, go_to: 이동할 화면)
-##   이벤트 : week_events.json (trigger: week_start, day_start, week_end, game_end. chance: 발생 확률, variants: 상태별 장면. 조건에 맞는 첫 번째 하나만 한 번 재생)
+##   이벤트 : week_events.json (trigger: week_start, day_start, night, week_end, game_end. chance: 발생 확률, variants: 상태별 장면.
+##            priority: 클수록 먼저 (기본 0, 같으면 파일 순서). 같은 trigger에서는 조건에 맞는 하나만 한 번 재생)
+##            night = 하루의 마지막 칸이 끝난 뒤, 정산 전. 밤·저녁 장면은 day_start가 아니라 여기에 둔다
 ##   할 일  : settlement.json  (정착 전에 왼쪽 목록에 표시할 입주 후 할 일)
 ##   목표   : goals.json       (정착 후에 왼쪽 목록에 표시할 주간 목표. 달성하면 보상을 자동으로 받는다)
 
@@ -202,6 +204,7 @@ func _on_screen_shown(_screen_id: StringName) -> void:
 
 ## 허브에 들어올 때마다 GameState를 보고 진행 단계를 복원한다
 func _resume_flow() -> void:
+	GameState.end_activity()   # 외출에서 돌아왔으면 그 행동의 시간대 고정을 푼다
 	if GameState.is_over():
 		_finish_game()
 		return
@@ -240,15 +243,18 @@ func _end_day() -> void:
 		_refresh()
 		return
 	_flow_wait = true   # 주 종료 이벤트부터 날짜 장면이 끝날 때까지 다른 입력을 막는다
+	# 하루를 닫는 순서: week_end(주의 마지막 저녁) -> night(밤) -> 정산과 날짜 장면
+	var play_night: Callable = func() -> void: _play_event_for("night", _finish_day)
 	if GameState.is_last_day_of_week():
-		_play_event_for("week_end", _finish_day)
+		_play_event_for("week_end", play_night)
 	else:
-		_finish_day()
+		play_night.call()
 
 
 ## 하루 종료 2단계: 정산 -> 날짜 장면 -> 상태줄 갱신 -> 다음 날 시작. 지연은 이 전환에서만 일어난다
 func _finish_day() -> void:
 	var summary: Dictionary = GameState.end_day()
+	FlowTrace.note("day_end", str(int(summary["ended_day"])), "-> day %d" % int(summary["new_day"]))
 	_flow_wait = true
 	if not GameState.is_over():
 		await _play_day_card()   # 검은 화면에 새 날짜를 보여 준 뒤, 걷히면 상태줄이 바뀐다
@@ -349,21 +355,22 @@ func _show_ending() -> void:
 
 ## 엔딩 장면 목록: 하루카의 흔적 → 가장 가까워진 사람 → 생활(월세) → 마무리
 func _ending_chain() -> Array:
+	# 시간 순서: 마지막 날 아침·새벽(유대) -> 28일째 저녁(하루카의 귀환과 노인 후속) -> 하루를 닫는 정산(생활)
 	var ids: Array = []
-	if GameState.check([{"type": "clue_count_min", "prefix": "haruka_", "value": 5}]):
-		ids.append("end_clue_full")
-	elif GameState.check([{"type": "clue_count_min", "prefix": "haruka_", "value": 3}]):
-		ids.append("end_clue_partial")
-	else:
-		ids.append("end_clue_none")
 	for person in ["mio", "ken", "wei", "sato"]:
 		if GameState.get_affinity(StringName(person)) >= 7:
 			ids.append("end_bond_" + person)
 			break
-	ids.append("end_life_overdue" if bool(GameState.get_flag(&"bill_overdue", false)) else "end_life_ok")
-	# 상점가 노인 이야기로 이어지는 떡밥: 하루카가 돌아온 엔딩에서만, 마무리 대사 바로 앞에
-	if ids[0] == "end_clue_full" and bool(GameState.get_flag(&"oldman_hook", false)):
+	var clue_id: String = "end_clue_none"
+	if GameState.check([{"type": "clue_count_min", "prefix": "haruka_", "value": 5}]):
+		clue_id = "end_clue_full"
+	elif GameState.check([{"type": "clue_count_min", "prefix": "haruka_", "value": 3}]):
+		clue_id = "end_clue_partial"
+	ids.append(clue_id)
+	# 상점가 노인 이야기로 이어지는 떡밥: 하루카가 돌아온 엔딩에서만, 귀환 장면 바로 뒤에 (대화가 끊기지 않게)
+	if clue_id == "end_clue_full" and bool(GameState.get_flag(&"oldman_hook", false)):
 		ids.append("end_oldman_hook")
+	ids.append("end_life_overdue" if bool(GameState.get_flag(&"bill_overdue", false)) else "end_life_ok")
 	ids.append(ENDING_DIALOGUE)
 	return ids
 
@@ -374,6 +381,7 @@ func _play_chain(ids: Array, on_done: Callable) -> void:
 		on_done.call()
 		return
 	var rest: Array = ids.slice(1)
+	FlowTrace.note("ending", str(ids[0]))
 	var overlay: Node = ScreenManager.push_overlay(&"dialogue_overlay", {"dialogue_id": str(ids[0])})
 	if overlay == null:
 		_play_chain(rest, on_done)
@@ -398,6 +406,7 @@ func _play_event_for(trigger: String, on_done: Callable) -> void:
 		return
 
 	# 보기 전에 먼저 기록한다. 도중에 종료되어도 같은 이벤트가 반복되지 않게 하기 위해서다
+	FlowTrace.note("event:" + trigger, str(event.get("id", "")), "dialogue=" + str(event.get("dialogue", "")))
 	GameState.mark_event_seen(StringName(str(event.get("id", ""))))
 
 	# variants: 능력치 같은 지금 상태에 따라 대사와 추가 효과가 달라지는 이벤트 (조건에 맞는 첫 번째)
@@ -428,9 +437,12 @@ func _play_event_for(trigger: String, on_done: Callable) -> void:
 	overlay.connect(&"finished", finish, CONNECT_ONE_SHOT)
 
 
-## 이벤트 목록에서 trigger가 같고, 아직 안 봤고, 조건을 통과하는 첫 번째 이벤트를 돌려준다
+## 이벤트 목록에서 trigger가 같고, 아직 안 봤고, 조건을 통과하는 이벤트 하나를 돌려준다.
+## 후보는 priority가 큰 순서(같으면 파일 순서)로 chance를 굴려, 터진 첫 번째를 고른다
 func _find_event(trigger: String) -> Dictionary:
-	for entry in _events:
+	var candidates: Array = []
+	for i in range(_events.size()):
+		var entry: Variant = _events[i]
 		if not (entry is Dictionary):
 			continue
 		var event: Dictionary = entry
@@ -440,10 +452,17 @@ func _find_event(trigger: String) -> Dictionary:
 			continue
 		if not GameState.check(event.get("conditions", [])):
 			continue
-		# chance가 있는 사건은 조건이 맞는 날마다 굴려서, 터지지 않으면 다음 날 다시 기회가 온다
-		if randf() >= float(event.get("chance", 1.0)):
+		candidates.append({"priority": int(event.get("priority", 0)), "index": i, "event": event})
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a["priority"] != b["priority"]:
+			return a["priority"] > b["priority"]
+		return a["index"] < b["index"])
+	for candidate in candidates:
+		var picked: Dictionary = candidate["event"]
+		# chance가 있는 사건은 조건이 맞는 날마다 굴려서, 터지지 않으면 다음 기회가 온다
+		if randf() >= float(picked.get("chance", 1.0)):
 			continue
-		return event
+		return picked
 	return {}
 
 
@@ -486,6 +505,7 @@ func _on_action_pressed(action: Dictionary) -> void:
 	if dialogue_id == "":
 		dialogue_id = _pick_flavor(action)
 
+	FlowTrace.note("action", str(action.get("id", "")), "dialogue=" + dialogue_id)
 	# 행동에 연결된 대사가 있으면 먼저 재생하고, 끝난 뒤에 다음 처리를 한다
 	if dialogue_id != "":
 		var overlay: Node = ScreenManager.push_overlay(&"dialogue_overlay", {"dialogue_id": dialogue_id})
@@ -515,6 +535,8 @@ func _pick_flavor(action: Dictionary) -> String:
 ## 행동(과 대사)이 끝난 뒤의 처리: 화면 이동 또는 슬롯 소진 확인
 func _after_action(action: Dictionary) -> void:
 	_action_lock = false
+	if str(action.get("go_to", "")) == "":
+		GameState.end_activity()   # 외출이 아니면 대사가 끝난 지금 시간대 고정을 푼다 (외출은 돌아올 때 푼다)
 	# 행동이 대사까지 끝난 뒤에 알린다. 튜토리얼이 이 신호로 다음 단계로 간다
 	action_done.emit(str(action.get("id", "")))
 	var go_to: String = str(action.get("go_to", ""))

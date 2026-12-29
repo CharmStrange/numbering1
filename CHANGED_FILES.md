@@ -169,3 +169,10 @@
 - resources/dialogues/street_veg_chat_b.json
 - resources/dialogues/street_board_1.json
 - resources/dialogues/street_veg_gift.json
+
+## 12/28 흐름 검토 수정 (자세한 내용은 FLOW_REVIEW.md)
+
+- scripts/gamestate.gd, scripts/hub.gd, scripts/locations/location_scene.gd  (activity_time, night trigger, priority, 엔딩 순서)
+- scripts/debug/flow_trace.gd (신규), scripts/debug/debug_coverage.gd
+- resources/events/week_events.json, dialogues/event_festival_alone.json (신규), talk_mio_1.json, talk_mio_4.json
+- tools/time_lint.py (신규)

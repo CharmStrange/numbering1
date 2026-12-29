@@ -130,6 +130,7 @@ func _play_arrival(_screen_id: StringName) -> void:
 	var scene: Dictionary = GameState.pick_scene(_scene_entries(intro_key), intro_random_chance)
 	if scene.is_empty():
 		return
+	FlowTrace.note("arrival", str(intro_key), "scene=" + str(scene.get("id", "")))
 	var overlay: Node = ScreenManager.push_overlay(&"dialogue_overlay", {"dialogue_id": str(scene.get("id", ""))})
 	if overlay == null:
 		return
@@ -153,6 +154,7 @@ func _on_interacted(target: interactables, interaction_id: StringName) -> void:
 	# 기본 대사 파일 이름 = interaction_id. 장면표에 맞는 장면이 있으면 그 장면이 우선한다
 	var scene: Dictionary = GameState.pick_scene(_scene_entries(interaction_id))
 	var dialogue_id: String = str(scene.get("id", interaction_id))
+	FlowTrace.note("interact", str(interaction_id), "scene=" + dialogue_id)
 	var overlay: Node = ScreenManager.push_overlay(&"dialogue_overlay", {"dialogue_id": dialogue_id})
 	if overlay == null:
 		return

@@ -15,6 +15,7 @@ static var _loaded: bool = false
 static func record(id: String) -> void:
 	if id == "" or not OS.is_debug_build():
 		return
+	FlowTrace.note("dialogue", id)
 	_ensure_loaded()
 	var entry: Dictionary = _data.get(id, {"count": 0, "first_day": GameState.day})
 	entry["count"] = int(entry.get("count", 0)) + 1

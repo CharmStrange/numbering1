@@ -101,6 +101,9 @@ var week: int:                         # 일수에서 계산하는 읽기 전용
 var slots_left: int = SLOTS_PER_DAY    # 오늘 남은 시간 칸
 var week_started: bool = false
 var day_started: bool = false          # 오늘의 day_start 이벤트 확인을 마쳤는가
+# 행동이 시작될 때의 시간대 ("day"/"evening"). 행동은 대사보다 먼저 시간 칸을 쓰므로, 이 값이 없으면 낮 행동의 대사와 외출 장면이
+# 저녁으로 판정된다. 행동 중(대사·외출 장면)에만 값이 있고, 허브로 돌아오면 end_activity()가 비운다. 저장하지 않는다
+var activity_time: String = ""
 
 # 수치
 var resources: Dictionary = {}
@@ -139,6 +142,7 @@ func reset() -> void:
 	slots_left = SLOTS_PER_DAY
 	week_started = false
 	day_started = false
+	activity_time = ""
 	hunger = 0
 	debt = 0
 	recent_actions.clear()
@@ -668,6 +672,7 @@ func do_action(action: Dictionary) -> Dictionary:
 		return {"ok": false, "reason": verdict["reason"], "changes": [], "plan": plan}
 
 	_batch_depth += 1
+	activity_time = TIME_IDS[get_time_index()]   # 칸을 쓰기 전의 시간대를 행동이 끝날 때까지 지킨다
 	slots_left -= int(plan["slot_cost"])
 	slots_changed.emit(slots_left)
 	var changes: Array = apply(plan["effects"])
@@ -777,8 +782,16 @@ func get_time_index() -> int:
 	return clampi(SLOTS_PER_DAY - slots_left, 0, SLOTS_PER_DAY - 1)
 
 
+## 지금 시간대. 행동 중이면 그 행동이 시작된 시간대를 돌려준다 (조건 "time"이 읽는다)
 func get_time_id() -> String:
+	if activity_time != "":
+		return activity_time
 	return TIME_IDS[get_time_index()]
+
+
+## 행동이 끝나 허브로 돌아왔을 때 부른다. 이후의 시간대는 남은 칸으로 계산한다
+func end_activity() -> void:
+	activity_time = ""
 
 
 func is_last_day_of_week() -> bool:
@@ -828,6 +841,7 @@ func end_day() -> Dictionary:
 	counts_day.clear()
 	day += 1
 	day_started = false
+	activity_time = ""
 	slots_left = SLOTS_PER_DAY - (1 if sleep["oversleep"] else 0)   # 늦잠을 자면 오늘 낮이 사라진다
 	_batch_depth -= 1
 	day_changed.emit(day)
